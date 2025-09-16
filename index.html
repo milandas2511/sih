@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Animal Health Management System</title>
+	<link rel="stylesheet" href="styles.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+	<!-- Login Modal -->
+	<div id="loginModal" class="modal">
+		<div class="modal-content">
+			<div class="login-container">
+				<div class="login-header">
+					<i class="fas fa-paw"></i>
+					<h2>Animal Health Management</h2>
+					<p>Sign in to access your dashboard</p>
+				</div>
+				<form id="loginForm" class="login-form" autocomplete="off">
+					<div class="input-group">
+						<i class="fas fa-user"></i>
+						<input type="text" id="username" placeholder="Username" required autocomplete="new-username" autocapitalize="off" spellcheck="false">
+					</div>
+					<div class="input-group">
+						<i class="fas fa-lock"></i>
+						<input type="password" id="password" placeholder="Password" required autocomplete="new-password">
+						<button type="button" id="toggleLoginPassword" class="btn btn-secondary" style="position:absolute; right:10px; padding:6px 10px;">
+							<i class="fas fa-eye"></i>
+						</button>
+					</div>
+					<button type="submit" class="login-btn">Sign In</button>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<!-- Main Dashboard -->
+	<div id="dashboard" class="dashboard hidden">
+		<header class="header">
+			<div class="header-content">
+				<div class="logo">
+					<i class="fas fa-paw"></i>
+					<span>Animal Health Management</span>
+				</div>
+				<div class="user-info">
+					<span id="welcomeUser">Welcome</span>
+					<button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+				</div>
+			</div>
+		</header>
+
+		<nav class="nav-tabs">
+			<button class="nav-tab active" data-tab="overview"><i class="fas fa-chart-pie"></i> Overview</button>
+			<button class="nav-tab" data-tab="animals"><i class="fas fa-cow"></i> Animals</button>
+			<button class="nav-tab" data-tab="health"><i class="fas fa-heartbeat"></i> Health Reports</button>
+			<button class="nav-tab" data-tab="food"><i class="fas fa-seedling"></i> Food</button>
+			<button class="nav-tab" data-tab="medicine"><i class="fas fa-pills"></i> Medicine</button>
+			<button class="nav-tab" data-tab="consumption"><i class="fas fa-utensils"></i> Consumption</button>
+			<button class="nav-tab" data-tab="schedule"><i class="fas fa-calendar-check"></i> Schedule</button>
+			<button class="nav-tab hidden" id="usersTab" data-tab="users"><i class="fas fa-users-cog"></i> Users</button>
+		</nav>
+
+		<main class="main-content">
+			<!-- Overview -->
+			<div id="overview" class="tab-content active">
+				<div class="stats-grid">
+					<div class="stat-card"><div class="stat-icon"><i class="fas fa-cow"></i></div><div class="stat-info"><h3 id="totalAnimals">0</h3><p>Total Animals</p></div></div>
+					<div class="stat-card"><div class="stat-icon"><i class="fas fa-heartbeat"></i></div><div class="stat-info"><h3 id="healthReports">0</h3><p>Health Reports</p></div></div>
+					<div class="stat-card"><div class="stat-icon"><i class="fas fa-seedling"></i></div><div class="stat-info"><h3 id="foodStock">0</h3><p>Food Items</p></div></div>
+					<div class="stat-card"><div class="stat-icon"><i class="fas fa-pills"></i></div><div class="stat-info"><h3 id="medicineStock">0</h3><p>Medicines</p></div></div>
+				</div>
+				<div class="recent-activity">
+					<h3>Notifications & Upcoming Tasks</h3>
+					<div id="recentActivity" class="activity-list"></div>
+				</div>
+				<div class="recent-activity" style="margin-top:20px;">
+					<h3>Food Inventory</h3>
+					<div id="overviewFood" class="activity-list"></div>
+				</div>
+				<div class="recent-activity" style="margin-top:20px;">
+					<h3>Medicine Inventory</h3>
+					<div id="overviewMedicine" class="activity-list"></div>
+				</div>
+			</div>
+
+			<!-- Animals -->
+			<div id="animals" class="tab-content">
+				<div class="section-header">
+					<h2>Animal Management</h2>
+					<button id="addAnimalBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Animal</button>
+				</div>
+				<div class="animals-grid" id="animalsGrid"></div>
+			</div>
+
+			<!-- Health Reports -->
+			<div id="health" class="tab-content">
+				<div class="section-header">
+					<h2>Health Reports</h2>
+					<button id="addHealthReportBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Health Report</button>
+				</div>
+				<div class="health-reports-list" id="healthReportsList"></div>
+			</div>
+
+			<!-- Food -->
+			<div id="food" class="tab-content">
+				<div class="section-header">
+					<h2>Food Management</h2>
+					<button id="addFoodBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Food Item</button>
+				</div>
+				<div class="food-grid" id="foodGrid"></div>
+			</div>
+
+			<!-- Medicine -->
+			<div id="medicine" class="tab-content">
+				<div class="section-header">
+					<h2>Medicine Management</h2>
+					<button id="addMedicineBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Medicine</button>
+				</div>
+				<div class="medicine-grid" id="medicineGrid"></div>
+			</div>
+
+			<!-- Consumption -->
+			<div id="consumption" class="tab-content">
+				<div class="section-header">
+					<h2>Consumption</h2>
+					<button id="addConsumptionBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Record Consumption</button>
+				</div>
+				<div class="health-reports-list" id="consumptionList"></div>
+			</div>
+
+			<!-- Schedule -->
+			<div id="schedule" class="tab-content">
+				<div class="section-header">
+					<h2>Schedule</h2>
+					<button id="addScheduleBtn" class="btn btn-primary"><i class="fas fa-calendar-plus"></i> Add Schedule</button>
+				</div>
+				<div class="health-reports-list" id="scheduleList"></div>
+			</div>
+
+			<!-- Users (Admin) -->
+			<div id="users" class="tab-content">
+				<div class="section-header">
+					<h2>User Management</h2>
+					<button id="addUserBtn" class="btn btn-primary"><i class="fas fa-user-plus"></i> Create User</button>
+				</div>
+				<div class="users-grid" id="usersGrid"></div>
+			</div>
+		</main>
+	</div>
+
+	<!-- Animal Modal -->
+	<div id="addAnimalModal" class="modal hidden">
+		<div class="modal-content">
+			<div class="modal-header"><h3 id="animalModalTitle">Add New Animal</h3><span class="close">&times;</span></div>
+			<form id="addAnimalForm" class="modal-form">
+				<input type="hidden" id="animalId">
+				<div class="form-group"><label for="animalName">Animal Name</label><input type="text" id="animalName" required></div>
+				<div class="form-group"><label for="animalType">Animal Type</label><select id="animalType" required>
+					<option value="">Select Type</option><option value="cow">Cow</option><option value="sheep">Sheep</option><option value="goat">Goat</option><option value="pig">Pig</option><option value="chicken">Chicken</option><option value="horse">Horse</option><option value="other">Other</option>
+				</select></div>
+				<div class="form-group"><label for="animalAge">Age (months)</label><input type="number" id="animalAge" min="0" required></div>
+				<div class="form-group"><label for="animalWeight">Weight (kg)</label><input type="number" id="animalWeight" min="0" step="0.1" required></div>
+				<div class="form-group"><label for="animalBreed">Breed</label><input type="text" id="animalBreed"></div>
+				<div class="form-group"><label for="animalHealthStatus">Health Status</label><select id="animalHealthStatus" required>
+					<option value="healthy">Healthy</option><option value="sick">Sick</option><option value="recovering">Recovering</option><option value="quarantine">Quarantine</option>
+				</select></div>
+				<div class="form-actions"><button type="button" class="btn btn-secondary" onclick="closeModal('addAnimalModal')">Cancel</button><button type="submit" class="btn btn-primary" id="saveAnimalBtn">Save</button></div>
+			</form>
+		</div>
+	</div>
+
+	<!-- Health Report Modal -->
+	<div id="addHealthReportModal" class="modal hidden">
+		<div class="modal-content">
+			<div class="modal-header"><h3>Add Health Report</h3><span class="close">&times;</span></div>
+			<form id="addHealthReportForm" class="modal-form">
+				<div class="form-group"><label for="healthAnimalId">Select Animal</label><select id="healthAnimalId" required><option value="">Select Animal</option></select></div>
+				<div class="form-group"><label for="healthDate">Date</label><input type="date" id="healthDate" required></div>
+				<div class="form-group"><label for="healthCondition">Condition</label><select id="healthCondition" required>
+					<option value="healthy">Healthy</option><option value="fever">Fever</option><option value="digestive">Digestive Issues</option><option value="respiratory">Respiratory Problems</option><option value="skin">Skin Issues</option><option value="lameness">Lameness</option><option value="other">Other</option>
+				</select></div>
+				<div class="form-group"><label for="healthTemperature">Temperature (°C)</label><input type="number" id="healthTemperature" min="30" max="45" step="0.1"></div>
+				<div class="form-group"><label for="healthNotes">Notes</label><textarea id="healthNotes" rows="3"></textarea></div>
+				<div class="form-group"><label for="healthVet">Veterinarian</label><input type="text" id="healthVet"></div>
+				<div class="form-actions"><button type="button" class="btn btn-secondary" onclick="closeModal('addHealthReportModal')">Cancel</button><button type="submit" class="btn btn-primary">Add Report</button></div>
+			</form>
+		</div>
+	</div>
+
+	<!-- Food Modal -->
+	<div id="addFoodModal" class="modal hidden">
+		<div class="modal-content">
+			<div class="modal-header"><h3 id="foodModalTitle">Add Food Item</h3><span class="close">&times;</span></div>
+			<form id="addFoodForm" class="modal-form">
+				<input type="hidden" id="foodId">
+				<div class="form-group"><label for="foodName">Food Name</label><input type="text" id="foodName" required></div>
+				<div class="form-group"><label for="foodType">Food Type</label><select id="foodType" required>
+					<option value="">Select Type</option><option value="grain">Grain</option><option value="hay">Hay</option><option value="feed">Feed</option><option value="supplement">Supplement</option><option value="other">Other</option>
+				</select></div>
+				<div class="form-group"><label for="foodQuantity">Quantity (kg)</label><input type="number" id="foodQuantity" min="0" step="0.1" required></div>
+				<div class="form-group"><label for="foodExpiry">Expiry Date</label><input type="date" id="foodExpiry"></div>
+				<div class="form-group"><label for="foodSupplier">Supplier</label><input type="text" id="foodSupplier"></div>
+				<div class="form-actions"><button type="button" class="btn btn-secondary" onclick="closeModal('addFoodModal')">Cancel</button><button type="submit" class="btn btn-primary" id="saveFoodBtn">Save</button></div>
+			</form>
+		</div>
+	</div>
+
+	<!-- Medicine Modal -->
+	<div id="addMedicineModal" class="modal hidden">
+		<div class="modal-content">
+			<div class="modal-header"><h3 id="medicineModalTitle">Add Medicine</h3><span class="close">&times;</span></div>
+			<form id="addMedicineForm" class="modal-form">
+				<input type="hidden" id="medicineId">
+				<div class="form-group"><label for="medicineName">Medicine Name</label><input type="text" id="medicineName" required></div>
+				<div class="form-group"><label for="medicineType">Medicine Type</label><select id="medicineType" required>
+					<option value="">Select Type</option><option value="antibiotic">Antibiotic</option><option value="vaccine">Vaccine</option><option value="vitamin">Vitamin</option><option value="painkiller">Painkiller</option><option value="antiseptic">Antiseptic</option><option value="other">Other</option>
+				</select></div>
+				<div class="form-group"><label for="medicineQuantity">Quantity</label><input type="number" id="medicineQuantity" min="0" required></div>
+				<div class="form-group"><label for="medicineUnit">Unit</label><select id="medicineUnit" required>
+					<option value="ml">ml</option><option value="tablets">Tablets</option><option value="doses">Doses</option><option value="vials">Vials</option>
+				</select></div>
+				<div class="form-group"><label for="medicineExpiry">Expiry Date</label><input type="date" id="medicineExpiry" required></div>
+				<div class="form-group"><label for="medicineDosage">Dosage Instructions</label><textarea id="medicineDosage" rows="2"></textarea></div>
+				<div class="form-actions"><button type="button" class="btn btn-secondary" onclick="closeModal('addMedicineModal')">Cancel</button><button type="submit" class="btn btn-primary" id="saveMedicineBtn">Save</button></div>
+			</form>
+		</div>
+	</div>
+
+	<!-- Consumption Modal -->
+	<div id="consumptionModal" class="modal hidden">
+		<div class="modal-content">
+			<div class="modal-header"><h3>Record Consumption</h3><span class="close">&times;</span></div>
+			<form id="consumptionForm" class="modal-form">
+				<div class="form-group"><label for="consumptionAnimal">Animal</label><select id="consumptionAnimal" required><option value="">Select Animal</option></select></div>
+				<div class="form-group"><label for="consumptionType">Type</label><select id="consumptionType" required><option value="food">Food</option><option value="medicine">Medicine</option></select></div>
+				<div class="form-group"><label for="consumptionItem">Item</label><select id="consumptionItem" required><option value="">Select Item</option></select></div>
+				<div class="form-group"><label for="consumptionQty">Quantity</label><input type="number" id="consumptionQty" min="0" step="0.1" required></div>
+				<div class="form-group"><label for="consumptionDate">Date</label><input type="date" id="consumptionDate" required></div>
+				<div class="form-group"><label for="consumptionNotes">Notes</label><textarea id="consumptionNotes" rows="2"></textarea></div>
+				<div class="form-actions"><button type="button" class="btn btn-secondary" onclick="closeModal('consumptionModal')">Cancel</button><button type="submit" class="btn btn-primary">Record</button></div>
+			</form>
+		</div>
+	</div>
+
+	<!-- Schedule Modal -->
+	<div id="scheduleModal" class="modal hidden">
+		<div class="modal-content">
+			<div class="modal-header"><h3>Add Schedule</h3><span class="close">&times;</span></div>
+			<form id="scheduleForm" class="modal-form">
+				<div class="form-group"><label for="scheduleAnimal">Animal</label><select id="scheduleAnimal" required><option value="">Select Animal</option></select></div>
+				<div class="form-group"><label for="scheduleType">Type</label><select id="scheduleType" required><option value="food">Food</option><option value="medicine">Medicine</option></select></div>
+				<div class="form-group"><label for="scheduleItem">Item</label><select id="scheduleItem" required><option value="">Select Item</option></select></div>
+				<div class="form-group"><label for="scheduleQty">Quantity</label><input type="number" id="scheduleQty" min="0" step="0.1" required></div>
+				<div class="form-group"><label for="scheduleDate">Date</label><input type="date" id="scheduleDate" required></div>
+				<div class="form-group"><label for="scheduleTime">Time</label><input type="time" id="scheduleTime" required></div>
+				<div class="form-group"><label for="scheduleNotes">Notes</label><textarea id="scheduleNotes" rows="2"></textarea></div>
+				<div class="form-actions"><button type="button" class="btn btn-secondary" onclick="closeModal('scheduleModal')">Cancel</button><button type="submit" class="btn btn-primary">Add</button></div>
+			</form>
+		</div>
+	</div>
+
+	<!-- User Modal -->
+	<div id="userModal" class="modal hidden">
+		<div class="modal-content">
+			<div class="modal-header"><h3 id="userModalTitle">Create User</h3><span class="close">&times;</span></div>
+			<form id="userForm" class="modal-form" autocomplete="off">
+				<input type="hidden" id="userId">
+				<div class="form-group"><label for="userUsername">Username</label><input type="text" id="userUsername" required autocomplete="new-username" autocapitalize="off" spellcheck="false"></div>
+				<div class="form-group"><label for="userPassword">Password</label>
+					<div class="input-group">
+						<input type="password" id="userPassword" required autocomplete="new-password">
+						<button type="button" id="toggleUserPassword" class="btn btn-secondary" style="position:absolute; right:10px; padding:6px 10px;">
+							<i class="fas fa-eye"></i>
+						</button>
+					</div>
+				</div>
+				<div class="form-group"><label for="userName">Full Name</label><input type="text" id="userName" required></div>
+				<div class="form-group"><label for="userRole">Role</label><select id="userRole" required>
+					<option value="admin">Admin</option><option value="vet">Vet</option><option value="staff">Staff</option><option value="viewer">Viewer</option>
+				</select></div>
+				<div class="form-actions"><button type="button" class="btn btn-secondary" onclick="closeModal('userModal')">Cancel</button><button type="submit" class="btn btn-primary" id="saveUserBtn">Save User</button></div>
+			</form>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>
